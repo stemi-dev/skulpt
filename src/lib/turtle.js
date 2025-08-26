@@ -2410,11 +2410,18 @@ function generateTurtleModule(_target) {
         TURTLE_COUNT         = 0;
     }
 
+    function updateAssets(assets) {
+        if (_config) {
+            _config.assets = assets;
+        }
+    }
+
     return {
         skModule : _module,
         reset    : resetTurtle,
         stop     : stopTurtle,
         focus    : focusTurtle,
+        updateAssets : updateAssets,
         Turtle   : Turtle,
         Screen   : Screen
     };
@@ -2435,6 +2442,7 @@ Sk.TurtleGraphics.module = currentTarget.turtleInstance.skModule;
 Sk.TurtleGraphics.reset  = currentTarget.turtleInstance.reset;
 Sk.TurtleGraphics.stop   = currentTarget.turtleInstance.stop;
 Sk.TurtleGraphics.focus  = currentTarget.turtleInstance.focus;
+Sk.TurtleGraphics.updateAssets = currentTarget.turtleInstance.updateAssets;
 Sk.TurtleGraphics.raw = {
     Turtle : currentTarget.turtleInstance.Turtle,
     Screen : currentTarget.turtleInstance.Screen
